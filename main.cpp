@@ -44,6 +44,11 @@ void searchBookById(const std::vector<Book>& books) {
     std::cout << "Enter book ID to search: ";
     std::cin >> targetId;
 
+    if (targetId <= 0) {
+        std::cout << "Invalid book ID. Please enter a positive number.\n";
+        return;
+    }
+
     for (const auto& b : books) {
         if (b.id == targetId) {
             std::cout << "Found: [" << b.id << "] " << b.title
