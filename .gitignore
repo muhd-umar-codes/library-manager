@@ -1,0 +1,13 @@
+*.exe
+*.out
+library
+*.o
+*.obj
+*.d
+*.pdb
+*.ilk
+*.exp
+*.lib
+build/
+.vs/
+.vscode/
