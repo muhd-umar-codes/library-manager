@@ -59,6 +59,26 @@ void issueBook(std::vector<Book>& books) {
     std::cout << "Book with ID " << targetId << " not found.\n";
 }
 
+void returnBook(std::vector<Book>& books) {
+    int targetId;
+    std::cout << "Enter book ID to return: ";
+    std::cin >> targetId;
+
+    for (auto& b : books) {
+        if (b.id == targetId) {
+            if (b.available) {
+                std::cout << "Book is already available.\n";
+                return;
+            }
+            b.available = true;
+            std::cout << "Book returned successfully.\n";
+            return;
+        }
+    }
+
+    std::cout << "Book with ID " << targetId << " not found.\n";
+}
+
 int main() {
     std::vector<Book> books;
     int choice;
@@ -68,6 +88,7 @@ int main() {
         std::cout << "1. Add a book\n";
         std::cout << "2. Display all books\n";
         std::cout << "3. Issue a book\n";
+        std::cout << "4. Return a book\n";
         std::cout << "0. Exit\n";
         std::cout << "Enter choice: ";
         std::cin >> choice;
@@ -78,6 +99,8 @@ int main() {
             displayBooks(books);
         } else if (choice == 3) {
             issueBook(books);
+        } else if (choice == 4) {
+            returnBook(books);
         }
     } while (choice != 0);
 
