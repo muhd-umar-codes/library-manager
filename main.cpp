@@ -84,7 +84,7 @@ int main() {
     int choice;
 
     do {
-        std::cout << "\n=== Library Manager ===\n";
+        std::cout << "\n=== Library Manager [Circulation Desk] ===\n";
         std::cout << "1. Add a book\n";
         std::cout << "2. Display all books\n";
         std::cout << "3. Issue a book\n";
