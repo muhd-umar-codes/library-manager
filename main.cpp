@@ -23,6 +23,10 @@ void addBook(std::vector<Book>& books) {
     std::getline(std::cin, b.author);
 
     b.available = true;
+    if (b.id <= 0) {
+        std::cout << "Invalid book ID. Please enter a positive number.\n";
+        return;
+    }
     books.push_back(b);
     std::cout << "Book added.\n" << std::flush;
 }
