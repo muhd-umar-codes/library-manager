@@ -39,6 +39,23 @@ void displayBooks(const std::vector<Book>& books) {
     }
 }
 
+void searchBookById(const std::vector<Book>& books) {
+    int targetId;
+    std::cout << "Enter book ID to search: ";
+    std::cin >> targetId;
+
+    for (const auto& b : books) {
+        if (b.id == targetId) {
+            std::cout << "Found: [" << b.id << "] " << b.title
+                      << " by " << b.author
+                      << " - " << (b.available ? "Available" : "Issued") << "\n";
+            return;
+        }
+    }
+
+    std::cout << "Book with ID " << targetId << " not found.\n";
+}
+
 int main() {
     std::vector<Book> books;
     int choice;
@@ -47,6 +64,7 @@ int main() {
         std::cout << "\n=== Library Manager ===\n";
         std::cout << "1. Add a book\n";
         std::cout << "2. Display all books\n";
+        std::cout << "3. Search book by ID\n";
         std::cout << "0. Exit\n";
         std::cout << "Enter choice: ";
         std::cin >> choice;
@@ -55,6 +73,8 @@ int main() {
             addBook(books);
         } else if (choice == 2) {
             displayBooks(books);
+        } else if (choice == 3) {
+            searchBookById(books);
         }
     } while (choice != 0);
 
